@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D 5e Paladin Quick Reference</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            line-height: 1.4;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #ecf0f1;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.2s;
+        }
+        
+        .tab-btn:hover {
+            background: #bdc3c7;
+        }
+        
+        .tab-btn.active {
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Section Styling */
+        .section {
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            padding: 10px 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section-header h2 {
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .section-header .badge {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+        
+        .section-desc {
+            padding: 10px 15px;
+            background: white;
+            font-style: italic;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-content {
+            background: white;
+            padding: 15px;
+        }
+        
+        /* Colour Themes */
+        .movement .section-header { background: #224e54; }
+        .action .section-header { background: #7b2d26; }
+        .bonus-action .section-header { background: #7b5426; }
+        .reaction .section-header { background: #3d5c26; }
+        .condition .section-header { background: #4b2882; }
+        .environment .section-header { background: #1a6e3d; }
+        .paladin-feature .section-header { background: #c0392b; }
+        .paladin-spell .section-header { background: #16a085; }
+        .paladin-oath .section-header { background: #8e44ad; }
+        .gotcha .section-header { background: #c0392b; }
+        .tip .section-header { background: #2980b9; }
+        .decision .section-header { background: #2c3e50; }
+        
+        /* Item Grid */
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .item:hover {
+            background: #f8f9fa;
+        }
+        
+        .item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .movement .item-icon { background: #224e54; }
+        .action .item-icon { background: #7b2d26; }
+        .bonus-action .item-icon { background: #7b5426; }
+        .reaction .item-icon { background: #3d5c26; }
+        .condition .item-icon { background: #4b2882; }
+        .environment .item-icon { background: #1a6e3d; }
+        .paladin-feature .item-icon { background: #c0392b; }
+        .paladin-spell .item-icon { background: #16a085; }
+        .paladin-oath .item-icon { background: #8e44ad; }
+        
+        .item-text h3 {
+            font-size: 0.95em;
+            margin-bottom: 2px;
+        }
+        
+        .item-text p {
+            font-size: 0.8em;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .movement .item-text h3 { color: #224e54; }
+        .action .item-text h3 { color: #7b2d26; }
+        .bonus-action .item-text h3 { color: #7b5426; }
+        .reaction .item-text h3 { color: #3d5c26; }
+        .condition .item-text h3 { color: #4b2882; }
+        .environment .item-text h3 { color: #1a6e3d; }
+        .paladin-feature .item-text h3 { color: #c0392b; }
+        .paladin-spell .item-text h3 { color: #16a085; }
+        .paladin-oath .item-text h3 { color: #8e44ad; }
+        
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: white;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            padding: 15px 20px;
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.2em;
+        }
+        
+        .modal-header .type-badge {
+            font-size: 0.85em;
+            padding: 3px 8px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-body p {
+            margin-bottom: 10px;
+        }
+        
+        .modal-body ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        .modal-body li {
+            margin-bottom: 5px;
+        }
+        
+        .modal-body .warning {
+            background: #fdf2f2;
+            border-left: 4px solid #c0392b;
+            padding: 10px 15px;
+            margin: 10px 0;
+            color: #922;
+        }
+        
+        .modal-body .tip {
+            background: #f0f9f4;
+            border-left: 4px solid #27ae60;
+            padding: 10px 15px;
+            margin: 10px 0;
+            color: #1a5c32;
+        }
+        
+        .modal-body .reference {
+            font-size: 0.85em;
+            color: #888;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        
+        /* Decision Tree Styling */
+        .decision-tree {
+            background: white;
+            padding: 20px;
+        }
+        
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .tree-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #2c3e50;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2c3e50;
+        }
+        
+        .step-content h4 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .step-content .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .option {
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .option.yes {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .option.no {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .option.maybe {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .option.action {
+            background: #cce5ff;
+            color: #004085;
+            border: 1px solid #b8daff;
+        }
+        
+        /* Flowchart style decision */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+        }
+        
+        .flow-box {
+            padding: 15px 25px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .flow-box.question {
+            background: #3498db;
+            color: white;
+            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+            padding: 20px 40px;
+        }
+        
+        .flow-box.start {
+            background: #2c3e50;
+            color: white;
+            border-radius: 25px;
+        }
+        
+        .flow-box.action-box {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .flow-box.warning-box {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .flow-arrow {
+            font-size: 24px;
+            color: #7f8c8d;
+        }
+        
+        .flow-branch {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        .flow-branch-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flow-label {
+            font-weight: bold;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+        
+        .flow-label.yes { background: #d4edda; color: #155724; }
+        .flow-label.no { background: #f8d7da; color: #721c24; }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .data-table th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Smite Calculator */
+        .smite-calc {
+            background: #fff8e6;
+            border: 2px solid #f39c12;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .smite-calc h4 {
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+        
+        .smite-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #f39c12;
+        }
+        
+        .smite-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        /* Print Styles */
+        @media print {
+            .tabs { display: none; }
+            .tab-content { display: block !important; page-break-after: always; }
+            .modal-overlay { display: none !important; }
+            body { background: white; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .item-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-branch {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>D&D 5e Paladin Quick Reference</h1>
+        <p class="subtitle">Core rules, class features, and decision guides for Paladin players</p>
+        
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('combat')">Combat Basics</button>
+            <button class="tab-btn" onclick="showTab('conditions')">Conditions</button>
+            <button class="tab-btn" onclick="showTab('paladin')">Paladin Features</button>
+            <button class="tab-btn" onclick="showTab('spells')">Spells & Smiting</button>
+            <button class="tab-btn" onclick="showTab('decisions')">Decision Trees</button>
+            <button class="tab-btn" onclick="showTab('reference')">Quick Reference</button>
+        </div>
+        
+        <!-- COMBAT BASICS TAB -->
+        <div id="combat" class="tab-content active">
+            
+            <!-- Movement Section -->
+            <div class="section movement">
+                <div class="section-header">
+                    <h2>Movement</h2>
+                    <span class="badge">Limited by Movement Speed</span>
+                </div>
+                <div class="section-desc">
+                    You can move at any time during your turn (before, after, or during actions). You can split your movement around your actions.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('move')">
+                            <div class="item-icon">🚶</div>
+                            <div class="item-text">
+                                <h3>Move</h3>
+                                <p>Cost: 5ft per 5ft</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('climb')">
+                            <div class="item-icon">🧗</div>
+                            <div class="item-text">
+                                <h3>Climb</h3>
+                                <p>Cost: 10ft per 5ft</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('swim')">
+                            <div class="item-icon">🏊</div>
+                            <div class="item-text">
+                                <h3>Swim</h3>
+                                <p>Cost: 10ft per 5ft</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('crawl')">
+                            <div class="item-icon">🐛</div>
+                            <div class="item-text">
+                                <h3>Crawl</h3>
+                                <p>Cost: 10ft per 5ft</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('standup')">
+                            <div class="item-icon">🧍</div>
+                            <div class="item-text">
+                                <h3>Stand Up</h3>
+                                <p>Cost: Half movement speed</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('drop-prone')">
+                            <div class="item-icon">⬇️</div>
+                            <div class="item-text">
+                                <h3>Drop Prone</h3>
+                                <p>Cost: 0ft (free)</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('difficult')">
+                            <div class="item-icon">🪨</div>
+                            <div class="item-text">
+                                <h3>Difficult Terrain</h3>
+                                <p>Cost: +5ft per 5ft</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('jump')">
+                            <div class="item-icon">⬆️</div>
+                            <div class="item-text">
+                                <h3>Jump</h3>
+                                <p>Long: STR score ft, High: 3+STR mod ft</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Section -->
+            <div class="section action">
+                <div class="section-header">
+                    <h2>Action</h2>
+                    <span class="badge">1 per Turn</span>
+                </div>
+                <div class="section-desc">
+                    You get one action per turn. You can also interact with one object or feature of the environment for free (draw a weapon, open a door, etc.).
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('attack')">
+                            <div class="item-icon">⚔️</div>
+                            <div class="item-text">
+                                <h3>Attack</h3>
+                                <p>Melee or ranged attack</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('cast-action')">
+                            <div class="item-icon">✨</div>
+                            <div class="item-text">
+                                <h3>Cast a Spell</h3>
+                                <p>Casting time of 1 action</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('dash')">
+                            <div class="item-icon">💨</div>
+                            <div class="item-text">
+                                <h3>Dash</h3>
+                                <p>Double movement speed</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('disengage')">
+                            <div class="item-icon">🏃</div>
+                            <div class="item-text">
+                                <h3>Disengage</h3>
+                                <p>Prevent opportunity attacks</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('dodge')">
+                            <div class="item-icon">🛡️</div>
+                            <div class="item-text">
+                                <h3>Dodge</h3>
+                                <p>Increase defences</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('help')">
+                            <div class="item-icon">🤝</div>
+                            <div class="item-text">
+                                <h3>Help</h3>
+                                <p>Grant an ally advantage</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('hide')">
+                            <div class="item-icon">👁️</div>
+                            <div class="item-text">
+                                <h3>Hide</h3>
+                                <p>Attempt to hide</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('ready')">
+                            <div class="item-icon">⏳</div>
+                            <div class="item-text">
+                                <h3>Ready</h3>
+                                <p>Choose trigger and action</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('search')">
+                            <div class="item-icon">🔍</div>
+                            <div class="item-text">
+                                <h3>Search</h3>
+                                <p>Perception or Investigation</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('use-object')">
+                            <div class="item-icon">📦</div>
+                            <div class="item-text">
+                                <h3>Use Object</h3>
+                                <p>Interact, use special abilities</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('grapple')">
+                            <div class="item-icon">🤼</div>
+                            <div class="item-text">
+                                <h3>Grapple</h3>
+                                <p>Special melee attack</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('shove')">
+                            <div class="item-icon">👐</div>
+                            <div class="item-text">
+                                <h3>Shove</h3>
+                                <p>Push or knock prone</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bonus Action Section -->
+            <div class="section bonus-action">
+                <div class="section-header">
+                    <h2>Bonus Action</h2>
+                    <span class="badge">Max 1 per Turn</span>
+                </div>
+                <div class="section-desc">
+                    You can only take a bonus action when a special ability, spell, or feature states that you can do something as a bonus action. You choose when to take it during your turn (unless timing is specified).
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('offhand')">
+                            <div class="item-icon">🗡️</div>
+                            <div class="item-text">
+                                <h3>Offhand Attack</h3>
+                                <p>Use with two-weapon fighting</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('cast-bonus')">
+                            <div class="item-icon">✨</div>
+                            <div class="item-text">
+                                <h3>Cast a Spell</h3>
+                                <p>Casting time of 1 bonus action</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('paladin-bonus')">
+                            <div class="item-icon">⚜️</div>
+                            <div class="item-text">
+                                <h3>Paladin Features</h3>
+                                <p>Smite spells, some oaths</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reaction Section -->
+            <div class="section reaction">
+                <div class="section-header">
+                    <h2>Reaction</h2>
+                    <span class="badge">Max 1 per Round</span>
+                </div>
+                <div class="section-desc">
+                    A reaction is an instant response to a trigger, which can occur on your turn or someone else's. You regain your reaction at the start of your turn.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('opportunity')">
+                            <div class="item-icon">⚔️</div>
+                            <div class="item-text">
+                                <h3>Opportunity Attack</h3>
+                                <p>Enemy leaves your reach</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('readied')">
+                            <div class="item-icon">⏳</div>
+                            <div class="item-text">
+                                <h3>Readied Action</h3>
+                                <p>Triggered by your Ready action</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('cast-reaction')">
+                            <div class="item-icon">✨</div>
+                            <div class="item-text">
+                                <h3>Cast a Spell</h3>
+                                <p>Casting time of 1 reaction</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('protection')">
+                            <div class="item-icon">🛡️</div>
+                            <div class="item-text">
+                                <h3>Protection Style</h3>
+                                <p>Impose disadvantage on attack vs ally</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- CONDITIONS TAB -->
+        <div id="conditions" class="tab-content">
+            
+            <div class="section condition">
+                <div class="section-header">
+                    <h2>Conditions</h2>
+                </div>
+                <div class="section-desc">
+                    Conditions alter your capabilities in a variety of ways and can arise as a result of a spell, a class feature, a monster's attack, or other effect. Most conditions are negative, but a few can be advantageous.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('blinded')">
+                            <div class="item-icon">👁️</div>
+                            <div class="item-text">
+                                <h3>Blinded</h3>
+                                <p>You can't see</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('charmed')">
+                            <div class="item-icon">💕</div>
+                            <div class="item-text">
+                                <h3>Charmed</h3>
+                                <p>You are charmed</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('deafened')">
+                            <div class="item-icon">👂</div>
+                            <div class="item-text">
+                                <h3>Deafened</h3>
+                                <p>You can't hear</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('frightened')">
+                            <div class="item-icon">😨</div>
+                            <div class="item-text">
+                                <h3>Frightened</h3>
+                                <p>You are frightened</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('grappled-cond')">
+                            <div class="item-icon">🤼</div>
+                            <div class="item-text">
+                                <h3>Grappled</h3>
+                                <p>You are grappled</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('incapacitated')">
+                            <div class="item-icon">😵</div>
+                            <div class="item-text">
+                                <h3>Incapacitated</h3>
+                                <p>No actions or reactions</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('invisible')">
+                            <div class="item-icon">👻</div>
+                            <div class="item-text">
+                                <h3>Invisible</h3>
+                                <p>You can't be seen</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('paralyzed')">
+                            <div class="item-icon">⚡</div>
+                            <div class="item-text">
+                                <h3>Paralyzed</h3>
+                                <p>You are paralyzed</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('petrified')">
+                            <div class="item-icon">🗿</div>
+                            <div class="item-text">
+                                <h3>Petrified</h3>
+                                <p>Turned to stone</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('poisoned')">
+                            <div class="item-icon">☠️</div>
+                            <div class="item-text">
+                                <h3>Poisoned</h3>
+                                <p>You are poisoned</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('prone')">
+                            <div class="item-icon">🛏️</div>
+                            <div class="item-text">
+                                <h3>Prone</h3>
+                                <p>You are prone</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('restrained')">
+                            <div class="item-icon">⛓️</div>
+                            <div class="item-text">
+                                <h3>Restrained</h3>
+                                <p>You are restrained</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('stunned')">
+                            <div class="item-icon">💫</div>
+                            <div class="item-text">
+                                <h3>Stunned</h3>
+                                <p>You are stunned</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('unconscious')">
+                            <div class="item-icon">💤</div>
+                            <div class="item-text">
+                                <h3>Unconscious</h3>
+                                <p>You are unconscious</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('exhaustion')">
+                            <div class="item-icon">😫</div>
+                            <div class="item-text">
+                                <h3>Exhaustion</h3>
+                                <p>You are exhausted (6 levels)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section environment">
+                <div class="section-header">
+                    <h2>Environmental Effects</h2>
+                </div>
+                <div class="section-desc">
+                    Effects that obscure vision can prove a significant hindrance. The presence or absence of light creates different categories of illumination. Obstacles provide cover during combat.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('half-cover')">
+                            <div class="item-icon">🧱</div>
+                            <div class="item-text">
+                                <h3>Half Cover</h3>
+                                <p>+2 AC, +2 DEX saves</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('three-quarter')">
+                            <div class="item-icon">🏰</div>
+                            <div class="item-text">
+                                <h3>Three-Quarters Cover</h3>
+                                <p>+5 AC, +5 DEX saves</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('full-cover')">
+                            <div class="item-icon">🚪</div>
+                            <div class="item-text">
+                                <h3>Full Cover</h3>
+                                <p>Can't be targeted directly</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('bright-light')">
+                            <div class="item-icon">☀️</div>
+                            <div class="item-text">
+                                <h3>Bright Light</h3>
+                                <p>Normal vision</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('dim-light')">
+                            <div class="item-icon">🌙</div>
+                            <div class="item-text">
+                                <h3>Dim Light</h3>
+                                <p>Lightly obscured</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('darkness')">
+                            <div class="item-icon">🌑</div>
+                            <div class="item-text">
+                                <h3>Darkness</h3>
+                                <p>Heavily obscured</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- PALADIN FEATURES TAB -->
+        <div id="paladin" class="tab-content">
+            
+            <div class="section paladin-feature">
+                <div class="section-header">
+                    <h2>Core Class Features</h2>
+                    <span class="badge">Paladin</span>
+                </div>
+                <div class="section-desc">
+                    These are your core Paladin abilities. Pay attention to whether each uses an action, bonus action, reaction, or no action at all.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('divine-sense')">
+                            <div class="item-icon">👁️</div>
+                            <div class="item-text">
+                                <h3>Divine Sense</h3>
+                                <p>ACTION • Detect celestials/fiends/undead</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('lay-on-hands')">
+                            <div class="item-icon">🤲</div>
+                            <div class="item-text">
+                                <h3>Lay on Hands</h3>
+                                <p>ACTION • Heal from HP pool</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('divine-smite')">
+                            <div class="item-icon">⚡</div>
+                            <div class="item-text">
+                                <h3>Divine Smite</h3>
+                                <p>NO ACTION • Extra radiant damage</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('channel-divinity')">
+                            <div class="item-icon">✝️</div>
+                            <div class="item-text">
+                                <h3>Channel Divinity</h3>
+                                <p>ACTION (usually) • Oath abilities</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('divine-health')">
+                            <div class="item-icon">💚</div>
+                            <div class="item-text">
+                                <h3>Divine Health</h3>
+                                <p>PASSIVE • Immune to disease</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('extra-attack')">
+                            <div class="item-icon">⚔️</div>
+                            <div class="item-text">
+                                <h3>Extra Attack</h3>
+                                <p>PASSIVE • Two attacks per Attack action</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('aura-protection')">
+                            <div class="item-icon">🛡️</div>
+                            <div class="item-text">
+                                <h3>Aura of Protection</h3>
+                                <p>PASSIVE • +CHA to saves (10ft/30ft)</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('aura-courage')">
+                            <div class="item-icon">🦁</div>
+                            <div class="item-text">
+                                <h3>Aura of Courage</h3>
+                                <p>PASSIVE • Immunity to frightened</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('improved-smite')">
+                            <div class="item-icon">💥</div>
+                            <div class="item-text">
+                                <h3>Improved Divine Smite</h3>
+                                <p>PASSIVE • +1d8 radiant on all hits</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('cleansing-touch')">
+                            <div class="item-icon">✋</div>
+                            <div class="item-text">
+                                <h3>Cleansing Touch</h3>
+                                <p>ACTION • End one spell</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section paladin-oath">
+                <div class="section-header">
+                    <h2>Sacred Oaths</h2>
+                    <span class="badge">Level 3+</span>
+                </div>
+                <div class="section-desc">
+                    At 3rd level, you choose a Sacred Oath that shapes your abilities and grants oath spells (always prepared, don't count against your limit).
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('oath-devotion')">
+                            <div class="item-icon">⚜️</div>
+                            <div class="item-text">
+                                <h3>Oath of Devotion</h3>
+                                <p>Classic holy knight</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('oath-ancients')">
+                            <div class="item-icon">🌿</div>
+                            <div class="item-text">
+                                <h3>Oath of the Ancients</h3>
+                                <p>Fey knight, nature protector</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('oath-vengeance')">
+                            <div class="item-icon">🔥</div>
+                            <div class="item-text">
+                                <h3>Oath of Vengeance</h3>
+                                <p>Punish the wicked</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section gotcha">
+                <div class="section-header">
+                    <h2>Common Mistakes</h2>
+                    <span class="badge">Read This!</span>
+                </div>
+                <div class="section-desc">
+                    These are the most common rules mistakes new Paladins make. Understanding these will make your game run smoother.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('gotcha-smite-timing')">
+                            <div class="item-icon">⏰</div>
+                            <div class="item-text">
+                                <h3>Smite Timing</h3>
+                                <p>After hit, BEFORE damage roll</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('gotcha-smite-spell')">
+                            <div class="item-icon">📖</div>
+                            <div class="item-text">
+                                <h3>Smite Spells vs Divine Smite</h3>
+                                <p>Completely different timing!</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('gotcha-concentration')">
+                            <div class="item-icon">🧠</div>
+                            <div class="item-text">
+                                <h3>Concentration</h3>
+                                <p>CON save when you take damage</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('gotcha-aura')">
+                            <div class="item-icon">😴</div>
+                            <div class="item-text">
+                                <h3>Auras Need Consciousness</h3>
+                                <p>Knocked out = no aura</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('gotcha-loh')">
+                            <div class="item-icon">🤲</div>
+                            <div class="item-text">
+                                <h3>Lay on Hands is an ACTION</h3>
+                                <p>Not a bonus action!</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('gotcha-bonus-spell')">
+                            <div class="item-icon">🚫</div>
+                            <div class="item-text">
+                                <h3>Bonus Action Spell Rule</h3>
+                                <p>Only cantrips as action after</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- SPELLS TAB -->
+        <div id="spells" class="tab-content">
+            
+            <div class="section gotcha">
+                <div class="section-header">
+                    <h2>Divine Smite vs Smite Spells</h2>
+                    <span class="badge">IMPORTANT</span>
+                </div>
+                <div class="section-desc">
+                    These are two completely different things with different timing. Many new Paladins confuse them!
+                </div>
+                <div class="section-content">
+                    <table class="data-table">
+                        <tr>
+                            <th></th>
+                            <th>Divine Smite (Class Feature)</th>
+                            <th>Smite Spells</th>
+                        </tr>
+                        <tr>
+                            <td><strong>When to Declare</strong></td>
+                            <td style="background:#d4edda;">AFTER you hit, before damage</td>
+                            <td style="background:#fff3cd;">BEFORE you attack (bonus action)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Action Cost</strong></td>
+                            <td>None (part of the hit)</td>
+                            <td>Bonus action to cast</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Concentration</strong></td>
+                            <td>No</td>
+                            <td>Yes (most of them)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Can be Counterspelled?</strong></td>
+                            <td>No (not a spell)</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>If You Miss</strong></td>
+                            <td>You never declared it</td>
+                            <td>Spell stays active until you hit</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Damage Type</strong></td>
+                            <td>Always radiant</td>
+                            <td>Varies by spell</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Can Stack Together?</strong></td>
+                            <td colspan="2" style="text-align:center;">Yes! Use both on the same hit for massive damage</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section paladin-spell">
+                <div class="section-header">
+                    <h2>Smite Spells</h2>
+                    <span class="badge">Bonus Action to Cast</span>
+                </div>
+                <div class="section-desc">
+                    Cast these BEFORE you attack. They require concentration and trigger on your next weapon hit. If you miss, the spell stays active until you hit or concentration ends.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('searing-smite')">
+                            <div class="item-icon">🔥</div>
+                            <div class="item-text">
+                                <h3>Searing Smite</h3>
+                                <p>1st • +1d6 fire, ongoing burn</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('thunderous-smite')">
+                            <div class="item-icon">⛈️</div>
+                            <div class="item-text">
+                                <h3>Thunderous Smite</h3>
+                                <p>1st • +2d6 thunder, push + prone</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('wrathful-smite')">
+                            <div class="item-icon">😱</div>
+                            <div class="item-text">
+                                <h3>Wrathful Smite</h3>
+                                <p>1st • +1d6 psychic, frightened</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('branding-smite')">
+                            <div class="item-icon">✨</div>
+                            <div class="item-text">
+                                <h3>Branding Smite</h3>
+                                <p>2nd • +2d6 radiant, reveals invisible</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('blinding-smite')">
+                            <div class="item-icon">💡</div>
+                            <div class="item-text">
+                                <h3>Blinding Smite</h3>
+                                <p>3rd • +3d8 radiant, blinds</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('staggering-smite')">
+                            <div class="item-icon">💫</div>
+                            <div class="item-text">
+                                <h3>Staggering Smite</h3>
+                                <p>4th • +4d6 psychic, may stun</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('banishing-smite')">
+                            <div class="item-icon">🌀</div>
+                            <div class="item-text">
+                                <h3>Banishing Smite</h3>
+                                <p>5th • +5d10 force, banish &lt;50HP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section paladin-spell">
+                <div class="section-header">
+                    <h2>Essential Spells</h2>
+                    <span class="badge">Recommended</span>
+                </div>
+                <div class="section-desc">
+                    These are the bread-and-butter spells every Paladin should consider preparing. Remember: you prepare CHA modifier + half your Paladin level (rounded down) spells.
+                </div>
+                <div class="section-content">
+                    <div class="item-grid">
+                        <div class="item" onclick="showModal('bless')">
+                            <div class="item-icon">🙏</div>
+                            <div class="item-text">
+                                <h3>Bless</h3>
+                                <p>1st • +1d4 attacks & saves for 3 allies</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('shield-of-faith')">
+                            <div class="item-icon">🛡️</div>
+                            <div class="item-text">
+                                <h3>Shield of Faith</h3>
+                                <p>1st • +2 AC for 10 minutes</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('cure-wounds')">
+                            <div class="item-icon">💚</div>
+                            <div class="item-text">
+                                <h3>Cure Wounds</h3>
+                                <p>1st • 1d8 + CHA healing (touch)</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('find-steed')">
+                            <div class="item-icon">🐴</div>
+                            <div class="item-text">
+                                <h3>Find Steed</h3>
+                                <p>2nd • Summon loyal mount</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('lesser-restoration')">
+                            <div class="item-icon">💊</div>
+                            <div class="item-text">
+                                <h3>Lesser Restoration</h3>
+                                <p>2nd • Cure disease or condition</p>
+                            </div>
+                        </div>
+                        <div class="item" onclick="showModal('revivify')">
+                            <div class="item-icon">💀</div>
+                            <div class="item-text">
+                                <h3>Revivify</h3>
+                                <p>3rd • Raise dead (1 min, 300gp diamond)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section paladin-feature">
+                <div class="section-header">
+                    <h2>Smite Damage Calculator</h2>
+                </div>
+                <div class="section-content">
+                    <div class="smite-calc">
+                        <h4>Divine Smite Damage by Spell Slot</h4>
+                        <div class="smite-row">
+                            <span>1st Level Slot</span>
+                            <span>2d8 radiant (avg 9)</span>
+                        </div>
+                        <div class="smite-row">
+                            <span>2nd Level Slot</span>
+                            <span>3d8 radiant (avg 13.5)</span>
+                        </div>
+                        <div class="smite-row">
+                            <span>3rd Level Slot</span>
+                            <span>4d8 radiant (avg 18)</span>
+                        </div>
+                        <div class="smite-row">
+                            <span>4th Level Slot</span>
+                            <span>5d8 radiant (avg 22.5)</span>
+                        </div>
+                        <div class="smite-row">
+                            <span>5th Level Slot (max)</span>
+                            <span>5d8 radiant (avg 22.5)</span>
+                        </div>
+                        <div class="smite-row">
+                            <span>Bonus vs Undead/Fiend</span>
+                            <span>+1d8 radiant (avg +4.5)</span>
+                        </div>
+                        <div class="smite-row">
+                            <span>On a Critical Hit</span>
+                            <span>DOUBLE all dice!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- DECISION TREES TAB -->
+        <div id="decisions" class="tab-content">
+            
+            <div class="section decision">
+                <div class="section-header">
+                    <h2>Should I Smite?</h2>
+                    <span class="badge">After You Hit</span>
+                </div>
+                <div class="section-desc">
+                    You've just hit with a melee weapon attack. The DM has confirmed the hit. Now you need to decide whether to spend a spell slot on Divine Smite.
+                </div>
+                <div class="section-content">
+                    <div class="flowchart">
+                        <div class="flow-box start">You hit with a melee weapon!</div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-box question">Was it a Critical Hit (natural 20)?</div>
+                        <div class="flow-branch">
+                            <div class="flow-branch-item">
+                                <span class="flow-label yes">YES</span>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-box action-box">SMITE! Double all dice = massive damage</div>
+                            </div>
+                            <div class="flow-branch-item">
+                                <span class="flow-label no">NO</span>
+                                <div class="flow-arrow">↓</div>
+                                <div class="flow-box question">Is it undead or a fiend?</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tree-container" style="margin-top: 20px;">
+                        <div class="tree-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Is this a Critical Hit?</h4>
+                                <p>Critical hits double ALL damage dice, including smite dice. A 2nd level smite crit deals 6d8 instead of 3d8!</p>
+                                <div class="options">
+                                    <span class="option yes">YES → Always smite on crits (highest slot you can spare)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Is the target Undead or a Fiend?</h4>
+                                <p>You deal +1d8 bonus radiant damage against these creature types.</p>
+                                <div class="options">
+                                    <span class="option yes">YES → Smite is more valuable, lean towards using it</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Is this a boss or important enemy?</h4>
+                                <p>Save your big smites for enemies that matter.</p>
+                                <div class="options">
+                                    <span class="option yes">YES → Smite away!</span>
+                                    <span class="option no">NO (just a minion) → Consider saving the slot</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>How many spell slots do you have left?</h4>
+                                <p>You need slots for healing emergencies and important spells too.</p>
+                                <div class="options">
+                                    <span class="option yes">Plenty left → Smite freely</span>
+                                    <span class="option maybe">Running low → Save for emergencies</span>
+                                    <span class="option no">Last slot → Only smite if it's life or death</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Will this kill or seriously wound the enemy?</h4>
+                                <p>Don't waste a big smite on an enemy with 3 HP left.</p>
+                                <div class="options">
+                                    <span class="option yes">Yes, finishing blow → Smite (use lowest effective slot)</span>
+                                    <span class="option no">Massive overkill → Maybe save the slot</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section decision">
+                <div class="section-header">
+                    <h2>Combat Turn Order</h2>
+                    <span class="badge">Your Turn</span>
+                </div>
+                <div class="section-desc">
+                    A suggested order for your turn to make sure you don't forget anything or waste resources.
+                </div>
+                <div class="section-content">
+                    <div class="tree-container">
+                        <div class="tree-step">
+                            <div class="step-number">0</div>
+                            <div class="step-content" style="border-left-color: #e74c3c;">
+                                <h4>START OF TURN: Check Concentration</h4>
+                                <p>Did you take damage since your last turn while concentrating on a spell?</p>
+                                <div class="options">
+                                    <span class="option action">If yes → You should have made CON saves when you took damage. DC = 10 or half damage (whichever is higher)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content" style="border-left-color: #7b5426;">
+                                <h4>BONUS ACTION (if using Smite Spell)</h4>
+                                <p>If you want to use a smite spell this turn, cast it NOW before your attacks.</p>
+                                <div class="options">
+                                    <span class="option action">Smite spells: Searing, Thunderous, Wrathful, etc.</span>
+                                    <span class="option maybe">Remember: This uses concentration!</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content" style="border-left-color: #7b2d26;">
+                                <h4>ACTION: Attack!</h4>
+                                <p>Make your attack(s). For each hit:</p>
+                                <div class="options">
+                                    <span class="option action">Roll to hit → "Did that hit?" → Decide Divine Smite → Roll damage</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content" style="border-left-color: #7b5426;">
+                                <h4>BONUS ACTION (if not used)</h4>
+                                <p>If you didn't use your bonus action for a smite spell:</p>
+                                <div class="options">
+                                    <span class="option action">Two-weapon attack (if dual wielding)</span>
+                                    <span class="option action">Other bonus action spells or abilities</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content" style="border-left-color: #224e54;">
+                                <h4>MOVEMENT</h4>
+                                <p>Move before, after, or between attacks. Remember your auras!</p>
+                                <div class="options">
+                                    <span class="option yes">Stay within 10ft of allies for Aura of Protection</span>
+                                    <span class="option maybe">Consider positioning for opportunity attacks</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content" style="border-left-color: #3d5c26;">
+                                <h4>REACTION (Save for later)</h4>
+                                <p>Keep in mind what you might use your reaction for:</p>
+                                <div class="options">
+                                    <span class="option action">Opportunity attack (can smite on these too!)</span>
+                                    <span class="option action">Protection fighting style (if you have it)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section decision">
+                <div class="section-header">
+                    <h2>Out of Combat</h2>
+                    <span class="badge">Exploration & Social</span>
+                </div>
+                <div class="section-content">
+                    <div class="tree-container">
+                        <div class="tree-step">
+                            <div class="step-number">🚪</div>
+                            <div class="step-content">
+                                <h4>Entering a New Area?</h4>
+                                <p>Consider using Divine Sense if you suspect evil creatures.</p>
+                                <div class="options">
+                                    <span class="option action">Divine Sense: Detects celestials, fiends, undead within 60ft</span>
+                                    <span class="option maybe">Limited uses (1 + CHA mod per long rest)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">💚</div>
+                            <div class="step-content">
+                                <h4>Party Injured After Combat?</h4>
+                                <p>Use Lay on Hands to top up HP without spending spell slots.</p>
+                                <div class="options">
+                                    <span class="option yes">Lay on Hands pool refreshes on long rest only</span>
+                                    <span class="option action">Can also cure diseases and poisons (5 HP each)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">😴</div>
+                            <div class="step-content">
+                                <h4>Short Rest</h4>
+                                <p>What refreshes vs what doesn't:</p>
+                                <div class="options">
+                                    <span class="option yes">Refreshes: Channel Divinity, Hit Dice</span>
+                                    <span class="option no">Does NOT refresh: Spell slots, Lay on Hands, Divine Sense</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-step">
+                            <div class="step-number">🗣️</div>
+                            <div class="step-content">
+                                <h4>Social Situations</h4>
+                                <p>You have high Charisma. Use it!</p>
+                                <div class="options">
+                                    <span class="option action">Zone of Truth is great for interrogations</span>
+                                    <span class="option action">Command can end negotiations quickly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- QUICK REFERENCE TAB -->
+        <div id="reference" class="tab-content">
+            
+            <div class="section tip">
+                <div class="section-header">
+                    <h2>Key Numbers</h2>
+                </div>
+                <div class="section-content">
+                    <table class="data-table">
+                        <tr>
+                            <th>Stat</th>
+                            <th>Formula</th>
+                            <th>Example (Level 5, +3 CHA)</th>
+                        </tr>
+                        <tr>
+                            <td>Lay on Hands Pool</td>
+                            <td>Paladin Level × 5</td>
+                            <td>25 HP</td>
+                        </tr>
+                        <tr>
+                            <td>Prepared Spells</td>
+                            <td>CHA mod + (Paladin Level ÷ 2)</td>
+                            <td>3 + 2 = 5 spells</td>
+                        </tr>
+                        <tr>
+                            <td>Spell Save DC</td>
+                            <td>8 + Proficiency + CHA mod</td>
+                            <td>8 + 3 + 3 = 14</td>
+                        </tr>
+                        <tr>
+                            <td>Spell Attack Bonus</td>
+                            <td>Proficiency + CHA mod</td>
+                            <td>+6</td>
+                        </tr>
+                        <tr>
+                            <td>Divine Sense Uses</td>
+                            <td>1 + CHA mod per long rest</td>
+                            <td>4 uses</td>
+                        </tr>
+                        <tr>
+                            <td>Channel Divinity</td>
+                            <td>1 per short/long rest</td>
+                            <td>1 use</td>
+                        </tr>
+                        <tr>
+                            <td>Aura Range</td>
+                            <td>10ft (30ft at level 18)</td>
+                            <td>10ft</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section progression">
+                <div class="section-header" style="background: #34495e;">
+                    <h2>Paladin Progression</h2>
+                </div>
+                <div class="section-content">
+                    <table class="data-table">
+                        <tr>
+                            <th>Level</th>
+                            <th>Prof.</th>
+                            <th>1st</th>
+                            <th>2nd</th>
+                            <th>3rd</th>
+                            <th>4th</th>
+                            <th>5th</th>
+                            <th>Features</th>
+                        </tr>
+                        <tr><td>1</td><td>+2</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Divine Sense, Lay on Hands</td></tr>
+                        <tr style="background:#fff8e6;"><td>2</td><td>+2</td><td>2</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>Fighting Style, Spellcasting, Divine Smite</strong></td></tr>
+                        <tr style="background:#f0e6ff;"><td>3</td><td>+2</td><td>3</td><td>—</td><td>—</td><td>—</td><td>—</td><td><strong>Divine Health, Sacred Oath, Channel Divinity</strong></td></tr>
+                        <tr><td>4</td><td>+2</td><td>3</td><td>—</td><td>—</td><td>—</td><td>—</td><td>ASI or Feat</td></tr>
+                        <tr style="background:#fff8e6;"><td>5</td><td>+3</td><td>4</td><td>2</td><td>—</td><td>—</td><td>—</td><td><strong>Extra Attack</strong></td></tr>
+                        <tr style="background:#e6ffe6;"><td>6</td><td>+3</td><td>4</td><td>2</td><td>—</td><td>—</td><td>—</td><td><strong>Aura of Protection</strong></td></tr>
+                        <tr><td>7</td><td>+3</td><td>4</td><td>3</td><td>—</td><td>—</td><td>—</td><td>Sacred Oath feature</td></tr>
+                        <tr><td>8</td><td>+3</td><td>4</td><td>3</td><td>—</td><td>—</td><td>—</td><td>ASI or Feat</td></tr>
+                        <tr><td>9</td><td>+4</td><td>4</td><td>3</td><td>2</td><td>—</td><td>—</td><td>—</td></tr>
+                        <tr style="background:#e6ffe6;"><td>10</td><td>+4</td><td>4</td><td>3</td><td>2</td><td>—</td><td>—</td><td><strong>Aura of Courage</strong></td></tr>
+                        <tr style="background:#fff8e6;"><td>11</td><td>+4</td><td>4</td><td>3</td><td>3</td><td>—</td><td>—</td><td><strong>Improved Divine Smite</strong></td></tr>
+                        <tr><td>12</td><td>+4</td><td>4</td><td>3</td><td>3</td><td>—</td><td>—</td><td>ASI or Feat</td></tr>
+                        <tr><td>13</td><td>+5</td><td>4</td><td>3</td><td>3</td><td>1</td><td>—</td><td>—</td></tr>
+                        <tr><td>14</td><td>+5</td><td>4</td><td>3</td><td>3</td><td>1</td><td>—</td><td>Cleansing Touch</td></tr>
+                        <tr><td>15</td><td>+5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>—</td><td>Sacred Oath feature</td></tr>
+                        <tr><td>16</td><td>+5</td><td>4</td><td>3</td><td>3</td><td>2</td><td>—</td><td>ASI or Feat</td></tr>
+                        <tr><td>17</td><td>+6</td><td>4</td><td>3</td><td>3</td><td>3</td><td>1</td><td>—</td></tr>
+                        <tr style="background:#e6ffe6;"><td>18</td><td>+6</td><td>4</td><td>3</td><td>3</td><td>3</td><td>1</td><td><strong>Aura improvements (30ft)</strong></td></tr>
+                        <tr><td>19</td><td>+6</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td><td>ASI or Feat</td></tr>
+                        <tr><td>20</td><td>+6</td><td>4</td><td>3</td><td>3</td><td>3</td><td>2</td><td>Sacred Oath feature</td></tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section gotcha">
+                <div class="section-header">
+                    <h2>Session Checklist</h2>
+                </div>
+                <div class="section-content">
+                    <ul style="list-style: none; padding: 0;">
+                        <li>☐ Do I know my Spell Save DC? (8 + prof + CHA)</li>
+                        <li>☐ Have I tracked my Lay on Hands pool?</li>
+                        <li>☐ Have I tracked my spell slots?</li>
+                        <li>☐ Am I staying near allies for my auras?</li>
+                        <li>☐ Did I ask "Did I hit?" BEFORE deciding to smite?</li>
+                        <li>☐ Remember: Divine Smite is NOT a spell (can't be counterspelled)</li>
+                        <li>☐ Remember: Crits DOUBLE all smite dice!</li>
+                        <li>☐ Remember: I can smite on opportunity attacks!</li>
+                        <li>☐ Remember: Concentration saves happen when I take damage, not start of turn</li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+        
+    </div>
+    
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modalTitle">Title</h3>
+                <div>
+                    <span class="type-badge" id="modalBadge">Action</span>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                Content goes here
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Tab functionality
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // Modal functionality
+        const modalData = {
+            // Movement
+            'move': {
+                title: 'Move',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> 5 feet of movement per 5 feet moved</p>
+                    <p>On your turn, you can move a distance up to your speed. You can use as much or as little of your speed as you like on your turn.</p>
+                    <p>You can break up your movement, using some before and after your action.</p>
+                    <p class="reference">PHB p. 190</p>
+                `
+            },
+            'climb': {
+                title: 'Climb',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> 10 feet of movement per 5 feet climbed (double cost)</p>
+                    <p>Each foot of climbing costs 1 extra foot of movement (2 feet total), unless you have a climbing speed.</p>
+                    <p>The DM might allow Athletics checks for difficult climbs.</p>
+                    <p class="reference">PHB p. 182</p>
+                `
+            },
+            'swim': {
+                title: 'Swim',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> 10 feet of movement per 5 feet swum (double cost)</p>
+                    <p>Each foot of swimming costs 1 extra foot of movement (2 feet total), unless you have a swimming speed.</p>
+                    <p class="reference">PHB p. 182</p>
+                `
+            },
+            'crawl': {
+                title: 'Crawl',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> 10 feet of movement per 5 feet crawled (double cost)</p>
+                    <p>While prone, you can only move by crawling. Every foot of crawling costs 1 extra foot.</p>
+                    <p class="reference">PHB p. 191</p>
+                `
+            },
+            'standup': {
+                title: 'Stand Up',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> Half your movement speed</p>
+                    <p>Standing up from prone costs movement equal to half your speed.</p>
+                    <p>You can't stand up if you don't have enough movement left or if your speed is 0.</p>
+                    <p class="reference">PHB p. 190-191</p>
+                `
+            },
+            'drop-prone': {
+                title: 'Drop Prone',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> 0 feet (free)</p>
+                    <p>Dropping prone costs nothing. You can drop prone at any point during your move.</p>
+                    <div class="tip">Useful for avoiding ranged attacks, as they have disadvantage against prone targets.</div>
+                    <p class="reference">PHB p. 190-191</p>
+                `
+            },
+            'difficult': {
+                title: 'Difficult Terrain',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Cost:</strong> +5 feet per 5 feet moved (double cost)</p>
+                    <p>Moving through difficult terrain costs 1 extra foot for every foot moved.</p>
+                    <p>Examples: dense forests, deep snow, rubble, steep stairs, thick undergrowth.</p>
+                    <p class="reference">PHB p. 182</p>
+                `
+            },
+            'jump': {
+                title: 'Jump',
+                badge: 'Movement',
+                content: `
+                    <p><strong>Long Jump (running start):</strong> Jump a number of feet equal to your Strength score.</p>
+                    <p><strong>Long Jump (standing):</strong> Half that distance.</p>
+                    <p><strong>High Jump (running start):</strong> Jump 3 + your Strength modifier feet.</p>
+                    <p><strong>High Jump (standing):</strong> Half that distance.</p>
+                    <p>Either way, each foot jumped costs 1 foot of movement.</p>
+                    <p class="reference">PHB p. 182</p>
+                `
+            },
+            
+            // Actions
+            'attack': {
+                title: 'Attack',
+                badge: 'Action',
+                content: `
+                    <p><strong>Perform a melee or ranged attack with your weapon.</strong></p>
+                    <p>Certain features, such as the Extra Attack feature, allow you to make more than one attack with this action.</p>
+                    <p>You may replace one of your attacks with a Grapple or Shove.</p>
+                    <div class="tip">As a Paladin with Extra Attack (level 5+), you can attack twice. You can decide to smite on each hit separately!</div>
+                    <p class="reference">PHB p. 192, 194-195</p>
+                `
+            },
+            'cast-action': {
+                title: 'Cast a Spell',
+                badge: 'Action',
+                content: `
+                    <p><strong>Cast a spell with a casting time of 1 action.</strong></p>
+                    <p>See the spell's description for its effects.</p>
+                    <div class="warning">If you cast a spell as a bonus action, you can only cast cantrips with your action that turn!</div>
+                    <p class="reference">PHB p. 202</p>
+                `
+            },
+            'dash': {
+                title: 'Dash',
+                badge: 'Action',
+                content: `
+                    <p><strong>Gain extra movement equal to your speed for the current turn.</strong></p>
+                    <p>Any increase or decrease to your speed changes this additional movement by the same amount.</p>
+                    <p>Example: Speed 30 + Dash = 60 feet of movement this turn.</p>
+                    <p class="reference">PHB p. 192</p>
+                `
+            },
+            'disengage': {
+                title: 'Disengage',
+                badge: 'Action',
+                content: `
+                    <p><strong>Your movement doesn't provoke opportunity attacks for the rest of the turn.</strong></p>
+                    <p>Use this to escape from melee combat safely.</p>
+                    <p class="reference">PHB p. 192</p>
+                `
+            },
+            'dodge': {
+                title: 'Dodge',
+                badge: 'Action',
+                content: `
+                    <p><strong>Until the start of your next turn:</strong></p>
+                    <ul>
+                        <li>Attack rolls against you have disadvantage (if you can see the attacker)</li>
+                        <li>You make Dexterity saving throws with advantage</li>
+                    </ul>
+                    <p>You lose this benefit if you are incapacitated or if your speed drops to 0.</p>
+                    <p class="reference">PHB p. 192</p>
+                `
+            },
+            'help': {
+                title: 'Help',
+                badge: 'Action',
+                content: `
+                    <p><strong>Give an ally advantage on their next ability check or attack roll.</strong></p>
+                    <p><strong>Ability check:</strong> The ally gains advantage on the next ability check they make for the task you're helping with (if made before your next turn).</p>
+                    <p><strong>Attack:</strong> Choose a creature within 5 feet of you. The next attack roll against that creature (before your next turn) has advantage.</p>
+                    <p class="reference">PHB p. 192</p>
+                `
+            },
+            'hide': {
+                title: 'Hide',
+                badge: 'Action',
+                content: `
+                    <p><strong>Make a Dexterity (Stealth) check to hide.</strong></p>
+                    <p>You must be unseen and have something to hide behind or within.</p>
+                    <p>If you succeed, you gain the benefits of being an unseen attacker (advantage on attacks, and enemies don't know your location).</p>
+                    <p>Making an attack or making noise reveals your location.</p>
+                    <p class="reference">PHB p. 177, 192</p>
+                `
+            },
+            'ready': {
+                title: 'Ready',
+                badge: 'Action',
+                content: `
+                    <p><strong>Prepare to act later using your reaction.</strong></p>
+                    <p>Specify a trigger ("When X happens...") and an action you'll take in response.</p>
+                    <p>When the trigger occurs, you can use your reaction to perform the readied action, or ignore the trigger.</p>
+                    <div class="warning">Readied spells require concentration until triggered, and use the spell slot even if never triggered.</div>
+                    <p class="reference">PHB p. 193</p>
+                `
+            },
+            'search': {
+                title: 'Search',
+                badge: 'Action',
+                content: `
+                    <p><strong>Make a Wisdom (Perception) or Intelligence (Investigation) check to find something.</strong></p>
+                    <p>Perception: Spot hidden creatures or objects.</p>
+                    <p>Investigation: Deduce the location of a hidden object or discern clues.</p>
+                    <p class="reference">PHB p. 193</p>
+                `
+            },
+            'use-object': {
+                title: 'Use an Object',
+                badge: 'Action',
+                content: `
+                    <p><strong>Interact with a second object (first interaction is free) or use special object abilities.</strong></p>
+                    <p>Your free interaction includes things like: drawing/sheathing a weapon, opening a door, picking up an item.</p>
+                    <p>Using an object like a potion, using a second item, or complex interactions require this action.</p>
+                    <p class="reference">PHB p. 193</p>
+                `
+            },
+            'grapple': {
+                title: 'Grapple',
+                badge: 'Action (Special Attack)',
+                content: `
+                    <p><strong>Replaces one of your attacks.</strong></p>
+                    <p>Make an Athletics check contested by the target's Athletics or Acrobatics.</p>
+                    <p><strong>On success:</strong> Target has the grappled condition (speed 0). You can drag them at half speed.</p>
+                    <p><strong>Escape:</strong> Target uses action to make contested Athletics or Acrobatics check.</p>
+                    <p class="reference">PHB p. 195</p>
+                `
+            },
+            'shove': {
+                title: 'Shove',
+                badge: 'Action (Special Attack)',
+                content: `
+                    <p><strong>Replaces one of your attacks.</strong></p>
+                    <p>Make an Athletics check contested by the target's Athletics or Acrobatics.</p>
+                    <p><strong>On success:</strong> Push target 5 feet away OR knock them prone.</p>
+                    <div class="tip">Knocking prone gives advantage on melee attacks. Combine with Extra Attack!</div>
+                    <p class="reference">PHB p. 195</p>
+                `
+            },
+            
+            // Bonus Actions
+            'offhand': {
+                title: 'Offhand Attack',
+                badge: 'Bonus Action',
+                content: `
+                    <p><strong>When you take the Attack action with a light melee weapon, you can attack with a different light melee weapon in your other hand.</strong></p>
+                    <p>You don't add your ability modifier to the damage (unless negative).</p>
+                    <div class="warning">Both weapons must have the "light" property.</div>
+                    <p class="reference">PHB p. 195</p>
+                `
+            },
+            'cast-bonus': {
+                title: 'Cast a Spell (Bonus Action)',
+                badge: 'Bonus Action',
+                content: `
+                    <p><strong>Cast a spell with a casting time of 1 bonus action.</strong></p>
+                    <p>Paladin examples: Smite spells (Searing, Thunderous, Wrathful, etc.), Shield of Faith, Divine Favor.</p>
+                    <div class="warning">If you cast ANY spell as a bonus action, you can only cast cantrips with your action that turn. This includes even if the bonus action spell was a cantrip!</div>
+                    <p class="reference">PHB p. 202</p>
+                `
+            },
+            'paladin-bonus': {
+                title: 'Paladin Bonus Actions',
+                badge: 'Bonus Action',
+                content: `
+                    <p><strong>Common Paladin bonus actions:</strong></p>
+                    <ul>
+                        <li><strong>Smite Spells:</strong> Searing, Thunderous, Wrathful, Branding, Blinding, Staggering, Banishing</li>
+                        <li><strong>Shield of Faith:</strong> +2 AC for 10 minutes</li>
+                        <li><strong>Divine Favor:</strong> +1d4 radiant on weapon hits</li>
+                        <li><strong>Compelled Duel:</strong> Force an enemy to focus on you</li>
+                    </ul>
+                    <div class="warning">Remember: Divine Smite is NOT a bonus action. It's part of your attack!</div>
+                `
+            },
+            
+            // Reactions
+            'opportunity': {
+                title: 'Opportunity Attack',
+                badge: 'Reaction',
+                content: `
+                    <p><strong>Trigger:</strong> A hostile creature you can see moves out of your reach.</p>
+                    <p>Make ONE melee attack against the creature.</p>
+                    <p><strong>Avoided by:</strong> Disengage action, teleporting, or being moved involuntarily.</p>
+                    <div class="tip">You can use Divine Smite on opportunity attacks! Great for when an enemy tries to flee.</div>
+                    <p class="reference">PHB p. 195</p>
+                `
+            },
+            'readied': {
+                title: 'Readied Action',
+                badge: 'Reaction',
+                content: `
+                    <p><strong>Trigger:</strong> The condition you specified when you took the Ready action.</p>
+                    <p>Perform the action you readied, or choose to ignore the trigger.</p>
+                    <p class="reference">PHB p. 193</p>
+                `
+            },
+            'cast-reaction': {
+                title: 'Cast a Spell (Reaction)',
+                badge: 'Reaction',
+                content: `
+                    <p><strong>Cast a spell with a casting time of 1 reaction.</strong></p>
+                    <p>Common examples: Shield, Counterspell, Absorb Elements, Feather Fall.</p>
+                    <p>Note: Paladins don't have many reaction spells on their spell list.</p>
+                    <p class="reference">PHB p. 202</p>
+                `
+            },
+            'protection': {
+                title: 'Protection Fighting Style',
+                badge: 'Reaction',
+                content: `
+                    <p><strong>Trigger:</strong> A creature you can see attacks a target other than you that is within 5 feet of you.</p>
+                    <p><strong>Effect:</strong> Impose disadvantage on the attack roll.</p>
+                    <p><strong>Requirement:</strong> You must be wielding a shield.</p>
+                    <div class="tip">Great for protecting squishy allies!</div>
+                    <p class="reference">PHB p. 84</p>
+                `
+            },
+            
+            // Conditions
+            'blinded': {
+                title: 'Blinded',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Can't see and automatically fails any ability check that requires sight</li>
+                        <li>Attack rolls against you have advantage</li>
+                        <li>Your attack rolls have disadvantage</li>
+                    </ul>
+                    <p class="reference">PHB p. 290</p>
+                `
+            },
+            'charmed': {
+                title: 'Charmed',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Can't attack the charmer or target them with harmful abilities or magical effects</li>
+                        <li>The charmer has advantage on any ability check to interact socially with you</li>
+                    </ul>
+                    <p class="reference">PHB p. 290</p>
+                `
+            },
+            'deafened': {
+                title: 'Deafened',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Can't hear and automatically fails any ability check that requires hearing</li>
+                    </ul>
+                    <p class="reference">PHB p. 290</p>
+                `
+            },
+            'frightened': {
+                title: 'Frightened',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Disadvantage on ability checks and attack rolls while the source of fear is within line of sight</li>
+                        <li>Can't willingly move closer to the source of fear</li>
+                    </ul>
+                    <div class="tip">At level 10, your Aura of Courage makes you and nearby allies immune to this!</div>
+                    <p class="reference">PHB p. 290</p>
+                `
+            },
+            'grappled-cond': {
+                title: 'Grappled',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Speed becomes 0, and you can't benefit from any bonus to speed</li>
+                        <li>Ends if the grappler is incapacitated</li>
+                        <li>Ends if you're moved outside the grappler's reach</li>
+                    </ul>
+                    <p><strong>Escape:</strong> Use action, make Athletics or Acrobatics check vs grappler's Athletics.</p>
+                    <p class="reference">PHB p. 290</p>
+                `
+            },
+            'incapacitated': {
+                title: 'Incapacitated',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Can't take actions or reactions</li>
+                    </ul>
+                    <p>Many other conditions cause incapacitation (stunned, unconscious, paralyzed, etc.)</p>
+                    <p class="reference">PHB p. 290</p>
+                `
+            },
+            'invisible': {
+                title: 'Invisible',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Impossible to see without magic or special sense</li>
+                        <li>Considered heavily obscured for hiding</li>
+                        <li>Your attack rolls have advantage</li>
+                        <li>Attack rolls against you have disadvantage</li>
+                    </ul>
+                    <p>You can still be detected by noise, tracks, etc.</p>
+                    <p class="reference">PHB p. 291</p>
+                `
+            },
+            'paralyzed': {
+                title: 'Paralyzed',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Incapacitated (no actions or reactions)</li>
+                        <li>Can't move or speak</li>
+                        <li>Automatically fail Strength and Dexterity saving throws</li>
+                        <li>Attack rolls against you have advantage</li>
+                        <li>Any attack that hits from within 5 feet is a critical hit</li>
+                    </ul>
+                    <div class="tip">Auto-crits mean auto-smite! This is devastating.</div>
+                    <p class="reference">PHB p. 291</p>
+                `
+            },
+            'petrified': {
+                title: 'Petrified',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Transformed into inanimate stone substance</li>
+                        <li>Weight increases by factor of 10</li>
+                        <li>Don't age</li>
+                        <li>Incapacitated, can't move or speak, unaware of surroundings</li>
+                        <li>Attack rolls against you have advantage</li>
+                        <li>Auto-fail Strength and Dexterity saves</li>
+                        <li>Resistance to all damage</li>
+                        <li>Immune to poison and disease</li>
+                    </ul>
+                    <p class="reference">PHB p. 291</p>
+                `
+            },
+            'poisoned': {
+                title: 'Poisoned',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Disadvantage on attack rolls</li>
+                        <li>Disadvantage on ability checks</li>
+                    </ul>
+                    <div class="tip">You can cure poison with Lay on Hands (costs 5 HP from pool) or Lesser Restoration.</div>
+                    <p class="reference">PHB p. 292</p>
+                `
+            },
+            'prone': {
+                title: 'Prone',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Can only move by crawling (costs double movement)</li>
+                        <li>Disadvantage on attack rolls</li>
+                        <li>Melee attacks against you have advantage</li>
+                        <li>Ranged attacks against you have disadvantage</li>
+                    </ul>
+                    <p><strong>Stand up:</strong> Costs half your movement speed.</p>
+                    <p class="reference">PHB p. 292</p>
+                `
+            },
+            'restrained': {
+                title: 'Restrained',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Speed becomes 0</li>
+                        <li>Attack rolls against you have advantage</li>
+                        <li>Your attack rolls have disadvantage</li>
+                        <li>Disadvantage on Dexterity saving throws</li>
+                    </ul>
+                    <p class="reference">PHB p. 292</p>
+                `
+            },
+            'stunned': {
+                title: 'Stunned',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Incapacitated (no actions or reactions)</li>
+                        <li>Can't move</li>
+                        <li>Can speak only falteringly</li>
+                        <li>Automatically fail Strength and Dexterity saving throws</li>
+                        <li>Attack rolls against you have advantage</li>
+                    </ul>
+                    <p class="reference">PHB p. 292</p>
+                `
+            },
+            'unconscious': {
+                title: 'Unconscious',
+                badge: 'Condition',
+                content: `
+                    <ul>
+                        <li>Incapacitated (no actions or reactions)</li>
+                        <li>Can't move or speak</li>
+                        <li>Unaware of surroundings</li>
+                        <li>Drop what you're holding and fall prone</li>
+                        <li>Automatically fail Strength and Dexterity saving throws</li>
+                        <li>Attack rolls against you have advantage</li>
+                        <li>Any attack that hits from within 5 feet is a critical hit</li>
+                    </ul>
+                    <div class="tip">Lay on Hands for just 1 HP brings an ally back to consciousness instantly!</div>
+                    <p class="reference">PHB p. 292</p>
+                `
+            },
+            'exhaustion': {
+                title: 'Exhaustion',
+                badge: 'Condition',
+                content: `
+                    <table class="data-table">
+                        <tr><th>Level</th><th>Effect</th></tr>
+                        <tr><td>1</td><td>Disadvantage on ability checks</td></tr>
+                        <tr><td>2</td><td>Speed halved</td></tr>
+                        <tr><td>3</td><td>Disadvantage on attack rolls and saving throws</td></tr>
+                        <tr><td>4</td><td>Hit point maximum halved</td></tr>
+                        <tr><td>5</td><td>Speed reduced to 0</td></tr>
+                        <tr><td>6</td><td>Death</td></tr>
+                    </table>
+                    <p>Effects are cumulative. Long rest removes 1 level (if food/water available).</p>
+                    <p class="reference">PHB p. 291</p>
+                `
+            },
+            
+            // Environment
+            'half-cover': {
+                title: 'Half Cover',
+                badge: 'Environment',
+                content: `
+                    <p><strong>+2 bonus to AC and Dexterity saving throws.</strong></p>
+                    <p>Examples: Low wall, large furniture, narrow tree trunk, another creature.</p>
+                    <p class="reference">PHB p. 196</p>
+                `
+            },
+            'three-quarter': {
+                title: 'Three-Quarters Cover',
+                badge: 'Environment',
+                content: `
+                    <p><strong>+5 bonus to AC and Dexterity saving throws.</strong></p>
+                    <p>Examples: Portcullis, arrow slit, thick tree trunk.</p>
+                    <p class="reference">PHB p. 196</p>
+                `
+            },
+            'full-cover': {
+                title: 'Full Cover',
+                badge: 'Environment',
+                content: `
+                    <p><strong>Can't be targeted directly by attacks or spells.</strong></p>
+                    <p>Completely concealed by an obstacle.</p>
+                    <p>Area effects can still reach you.</p>
+                    <p class="reference">PHB p. 196</p>
+                `
+            },
+            'bright-light': {
+                title: 'Bright Light',
+                badge: 'Environment',
+                content: `
+                    <p>Normal vision. Most creatures see normally.</p>
+                    <p>Examples: Daylight, torches, lanterns, fires.</p>
+                    <p class="reference">PHB p. 183</p>
+                `
+            },
+            'dim-light': {
+                title: 'Dim Light',
+                badge: 'Environment',
+                content: `
+                    <p><strong>Lightly Obscured:</strong> Disadvantage on Wisdom (Perception) checks that rely on sight.</p>
+                    <p>Examples: Shadows, twilight, moderately dense foliage.</p>
+                    <p>Creatures with darkvision treat darkness as dim light.</p>
+                    <p class="reference">PHB p. 183</p>
+                `
+            },
+            'darkness': {
+                title: 'Darkness',
+                badge: 'Environment',
+                content: `
+                    <p><strong>Heavily Obscured:</strong> Effectively blinded when trying to see something in it.</p>
+                    <p>Examples: Unlit dungeons, most underground areas, nighttime without moon.</p>
+                    <p>Creatures with darkvision treat darkness as dim light (within range).</p>
+                    <p class="reference">PHB p. 183</p>
+                `
+            },
+            
+            // Paladin Features
+            'divine-sense': {
+                title: 'Divine Sense',
+                badge: 'Action • Level 1',
+                content: `
+                    <p><strong>Action:</strong> Until the end of your next turn, know the location of any celestial, fiend, or undead within 60 feet that isn't behind total cover.</p>
+                    <p>You know the type (celestial, fiend, or undead) but not the identity.</p>
+                    <p>Also detects the presence of any place or object that has been consecrated or desecrated.</p>
+                    <p><strong>Uses:</strong> 1 + Charisma modifier per long rest.</p>
+                    <div class="tip">Great for detecting hidden vampires, demons in disguise, or undead ambushes!</div>
+                    <p class="reference">PHB p. 84</p>
+                `
+            },
+            'lay-on-hands': {
+                title: 'Lay on Hands',
+                badge: 'Action • Level 1',
+                content: `
+                    <p><strong>Action:</strong> Touch a creature and restore hit points from your pool.</p>
+                    <p><strong>Pool:</strong> Paladin level × 5 HP (refreshes on long rest).</p>
+                    <p>You choose how many HP to restore.</p>
+                    <p><strong>Alternative:</strong> Spend 5 HP from pool to cure one disease or neutralize one poison.</p>
+                    <div class="warning">Has NO effect on undead or constructs!</div>
+                    <div class="tip">Use just 1 HP to bring an unconscious ally back up immediately!</div>
+                    <p class="reference">PHB p. 84</p>
+                `
+            },
+            'divine-smite': {
+                title: 'Divine Smite',
+                badge: 'No Action • Level 2',
+                content: `
+                    <p><strong>Timing:</strong> When you hit a creature with a melee weapon attack, you can expend a spell slot to deal extra radiant damage.</p>
+                    <div class="warning">You must decide AFTER the hit is confirmed but BEFORE you roll damage. Ask "Did that hit?" then decide.</div>
+                    <p><strong>Damage:</strong></p>
+                    <ul>
+                        <li>1st level slot: 2d8</li>
+                        <li>2nd level slot: 3d8</li>
+                        <li>3rd level slot: 4d8</li>
+                        <li>4th level slot: 5d8</li>
+                        <li>5th+ level slot: Still 5d8 (max)</li>
+                    </ul>
+                    <p><strong>+1d8 extra</strong> if the target is undead or a fiend.</p>
+                    <div class="tip">On a critical hit, ALL damage dice are doubled! A 2nd-level smite crit deals 6d8!</div>
+                    <div class="tip">This is NOT a spell. It cannot be Counterspelled!</div>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            'channel-divinity': {
+                title: 'Channel Divinity',
+                badge: 'Action (usually) • Level 3',
+                content: `
+                    <p><strong>Uses:</strong> 1 per short or long rest.</p>
+                    <p>Your Sacred Oath provides specific options:</p>
+                    <p><strong>Devotion:</strong></p>
+                    <ul>
+                        <li>Sacred Weapon: +CHA to attack rolls, weapon sheds light</li>
+                        <li>Turn the Unholy: Turn fiends and undead</li>
+                    </ul>
+                    <p><strong>Ancients:</strong></p>
+                    <ul>
+                        <li>Nature's Wrath: Restrain a creature with vines</li>
+                        <li>Turn the Faithless: Turn fey and fiends</li>
+                    </ul>
+                    <p><strong>Vengeance:</strong></p>
+                    <ul>
+                        <li>Abjure Enemy: Frighten one creature, halve speed</li>
+                        <li>Vow of Enmity: Advantage on attacks vs one creature for 1 min</li>
+                    </ul>
+                    <p class="reference">PHB p. 85-88</p>
+                `
+            },
+            'divine-health': {
+                title: 'Divine Health',
+                badge: 'Passive • Level 3',
+                content: `
+                    <p><strong>You are immune to disease.</strong></p>
+                    <p>The divine magic flowing through you makes you immune to all diseases.</p>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            'extra-attack': {
+                title: 'Extra Attack',
+                badge: 'Passive • Level 5',
+                content: `
+                    <p><strong>When you take the Attack action, you can attack twice instead of once.</strong></p>
+                    <div class="tip">You can decide to smite (or not) on each hit separately. Wait to see if the second attack crits!</div>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            'aura-protection': {
+                title: 'Aura of Protection',
+                badge: 'Passive • Level 6',
+                content: `
+                    <p><strong>You and friendly creatures within 10 feet gain a bonus to all saving throws equal to your Charisma modifier (minimum +1).</strong></p>
+                    <p>Range increases to 30 feet at level 18.</p>
+                    <div class="warning">You must be conscious to grant this bonus!</div>
+                    <div class="tip">This stacks with Bless for potentially huge save bonuses. Stay near your party!</div>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            'aura-courage': {
+                title: 'Aura of Courage',
+                badge: 'Passive • Level 10',
+                content: `
+                    <p><strong>You and friendly creatures within 10 feet can't be frightened while you are conscious.</strong></p>
+                    <p>Range increases to 30 feet at level 18.</p>
+                    <div class="warning">You must be conscious! If you're knocked out, the aura stops.</div>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            'improved-smite': {
+                title: 'Improved Divine Smite',
+                badge: 'Passive • Level 11',
+                content: `
+                    <p><strong>Whenever you hit a creature with a melee weapon, the creature takes an extra 1d8 radiant damage.</strong></p>
+                    <p>This is automatic and free. No spell slot required!</p>
+                    <p>This stacks with regular Divine Smite.</p>
+                    <div class="tip">At level 11, every melee hit deals: weapon damage + 1d8 radiant (free) + optional smite dice.</div>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            'cleansing-touch': {
+                title: 'Cleansing Touch',
+                badge: 'Action • Level 14',
+                content: `
+                    <p><strong>Action:</strong> End one spell on yourself or on one willing creature that you touch.</p>
+                    <p><strong>Uses:</strong> Charisma modifier times per long rest (minimum 1).</p>
+                    <div class="tip">Great for removing debuffs without spending a spell slot!</div>
+                    <p class="reference">PHB p. 85</p>
+                `
+            },
+            
+            // Oaths
+            'oath-devotion': {
+                title: 'Oath of Devotion',
+                badge: 'Sacred Oath',
+                content: `
+                    <p><strong>The classic holy knight.</strong> Bound to the loftiest ideals of justice, virtue, and order.</p>
+                    <p><strong>Tenets:</strong> Honesty, Courage, Compassion, Honour, Duty</p>
+                    <p><strong>Oath Spells:</strong></p>
+                    <ul>
+                        <li>3rd: Protection from Evil and Good, Sanctuary</li>
+                        <li>5th: Lesser Restoration, Zone of Truth</li>
+                        <li>9th: Beacon of Hope, Dispel Magic</li>
+                        <li>13th: Freedom of Movement, Guardian of Faith</li>
+                        <li>17th: Commune, Flame Strike</li>
+                    </ul>
+                    <p class="reference">PHB p. 85-86</p>
+                `
+            },
+            'oath-ancients': {
+                title: 'Oath of the Ancients',
+                badge: 'Sacred Oath',
+                content: `
+                    <p><strong>The fey knight, nature protector.</strong> Sworn to protect the light against darkness.</p>
+                    <p><strong>Tenets:</strong> Kindle the Light, Shelter the Light, Preserve Your Own Light, Be the Light</p>
+                    <p><strong>Oath Spells:</strong></p>
+                    <ul>
+                        <li>3rd: Ensnaring Strike, Speak with Animals</li>
+                        <li>5th: Moonbeam, Misty Step</li>
+                        <li>9th: Plant Growth, Protection from Energy</li>
+                        <li>13th: Ice Storm, Stoneskin</li>
+                        <li>17th: Commune with Nature, Tree Stride</li>
+                    </ul>
+                    <p class="reference">PHB p. 86-87</p>
+                `
+            },
+            'oath-vengeance': {
+                title: 'Oath of Vengeance',
+                badge: 'Sacred Oath',
+                content: `
+                    <p><strong>The punisher of the wicked.</strong> Sworn to hunt down evildoers and bring them to justice.</p>
+                    <p><strong>Tenets:</strong> Fight the Greater Evil, No Mercy for the Wicked, By Any Means Necessary, Restitution</p>
+                    <p><strong>Oath Spells:</strong></p>
+                    <ul>
+                        <li>3rd: Bane, Hunter's Mark</li>
+                        <li>5th: Hold Person, Misty Step</li>
+                        <li>9th: Haste, Protection from Energy</li>
+                        <li>13th: Banishment, Dimension Door</li>
+                        <li>17th: Hold Monster, Scrying</li>
+                    </ul>
+                    <div class="tip">Vow of Enmity (advantage on all attacks vs one target) is incredibly powerful for boss fights!</div>
+                    <p class="reference">PHB p. 87-88</p>
+                `
+            },
+            
+            // Gotchas
+            'gotcha-smite-timing': {
+                title: 'Divine Smite Timing',
+                badge: 'Common Mistake',
+                content: `
+                    <div class="warning">
+                        <strong>THE CORRECT ORDER:</strong>
+                        <ol>
+                            <li>Declare your attack, roll to hit</li>
+                            <li>DM confirms whether it hits</li>
+                            <li>YOU DECIDE: Smite or not? Which slot?</li>
+                            <li>Roll damage (weapon + smite if applicable)</li>
+                        </ol>
+                    </div>
+                    <p><strong>Too late:</strong> After damage is rolled or announced.</p>
+                    <p><strong>Too early:</strong> Before knowing if you hit.</p>
+                    <div class="tip">Get in the habit of asking "Did that hit?" and waiting for confirmation before deciding to smite.</div>
+                `
+            },
+            'gotcha-smite-spell': {
+                title: 'Smite Spells vs Divine Smite',
+                badge: 'Common Mistake',
+                content: `
+                    <p>These are COMPLETELY DIFFERENT things!</p>
+                    <div class="warning">
+                        <strong>Divine Smite (class feature):</strong> Declare AFTER you hit. No action cost. Not a spell.
+                    </div>
+                    <div class="warning">
+                        <strong>Smite Spells (actual spells):</strong> Cast as BONUS ACTION BEFORE you attack. Requires concentration. Can be Counterspelled.
+                    </div>
+                    <div class="tip">You CAN use both on the same hit for massive damage!</div>
+                `
+            },
+            'gotcha-concentration': {
+                title: 'Concentration Saves',
+                badge: 'Common Mistake',
+                content: `
+                    <div class="warning">
+                        <strong>When do you make concentration saves?</strong><br>
+                        When you TAKE DAMAGE while concentrating on a spell. Not at the start of your turn!
+                    </div>
+                    <p><strong>DC:</strong> 10 or half the damage taken, whichever is HIGHER.</p>
+                    <p><strong>Save:</strong> Constitution saving throw.</p>
+                    <p>If you take damage from multiple sources, you make a separate save for each.</p>
+                    <div class="tip">Your Aura of Protection helps with these saves!</div>
+                `
+            },
+            'gotcha-aura': {
+                title: 'Auras Require Consciousness',
+                badge: 'Common Mistake',
+                content: `
+                    <div class="warning">
+                        <strong>Your auras only work while you are CONSCIOUS.</strong>
+                    </div>
+                    <p>If you're knocked unconscious, stunned, or otherwise incapacitated, your auras stop working.</p>
+                    <p>This means:</p>
+                    <ul>
+                        <li>Allies lose the save bonus from Aura of Protection</li>
+                        <li>Allies can be frightened again (Aura of Courage)</li>
+                    </ul>
+                    <div class="tip">This is why staying alive is so important. Consider using Lay on Hands on yourself!</div>
+                `
+            },
+            'gotcha-loh': {
+                title: 'Lay on Hands is an Action',
+                badge: 'Common Mistake',
+                content: `
+                    <div class="warning">
+                        <strong>Lay on Hands costs your ACTION, not your bonus action!</strong>
+                    </div>
+                    <p>You cannot attack and heal in the same turn (unless you use a healing spell as a bonus action instead).</p>
+                    <div class="tip">If an ally is down and you're in combat, consider: is it better to heal them, or to try to end the fight with attacks?</div>
+                `
+            },
+            'gotcha-bonus-spell': {
+                title: 'Bonus Action Spell Rule',
+                badge: 'Common Mistake',
+                content: `
+                    <div class="warning">
+                        <strong>If you cast ANY spell as a bonus action, you can only cast CANTRIPS with your action that turn.</strong>
+                    </div>
+                    <p>This means:</p>
+                    <ul>
+                        <li>Cast Thunderous Smite (bonus action) → Can only cast cantrips, not Cure Wounds</li>
+                        <li>This applies even if the bonus action spell IS a cantrip</li>
+                    </ul>
+                    <p>Good news: Divine Smite isn't a spell, so this rule doesn't affect it!</p>
+                `
+            },
+            
+            // Smite Spells
+            'searing-smite': {
+                title: 'Searing Smite',
+                badge: 'Bonus Action • 1st Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +1d6 fire damage. Target must make CON save or catch fire, taking 1d6 fire at start of each turn until they use action to put it out.</p>
+                    <p><strong>At Higher Levels:</strong> +1d6 initial damage per slot level above 1st.</p>
+                    <p class="reference">PHB p. 274</p>
+                `
+            },
+            'thunderous-smite': {
+                title: 'Thunderous Smite',
+                badge: 'Bonus Action • 1st Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +2d6 thunder damage. Target must make STR save or be pushed 10 feet and knocked prone.</p>
+                    <div class="tip">Great for setting up advantage on your second attack (melee vs prone)!</div>
+                    <p class="reference">PHB p. 282</p>
+                `
+            },
+            'wrathful-smite': {
+                title: 'Wrathful Smite',
+                badge: 'Bonus Action • 1st Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +1d6 psychic damage. Target must make WIS save or be frightened of you.</p>
+                    <p>While frightened, target can use action to make WIS check against your spell DC to end it.</p>
+                    <div class="tip">Excellent for control. Frightened means disadvantage on attacks and can't approach you!</div>
+                    <p class="reference">PHB p. 289</p>
+                `
+            },
+            'branding-smite': {
+                title: 'Branding Smite',
+                badge: 'Bonus Action • 2nd Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +2d6 radiant damage. Target becomes visible if invisible and sheds dim light in 5-foot radius. Can't become invisible while spell lasts.</p>
+                    <div class="tip">Essential for fighting invisible enemies!</div>
+                    <p class="reference">PHB p. 219</p>
+                `
+            },
+            'blinding-smite': {
+                title: 'Blinding Smite',
+                badge: 'Bonus Action • 3rd Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +3d8 radiant damage. Target must make CON save or be blinded until spell ends. Target can repeat save at end of each turn.</p>
+                    <div class="tip">Blinded = disadvantage on their attacks, advantage on yours!</div>
+                    <p class="reference">PHB p. 219</p>
+                `
+            },
+            'staggering-smite': {
+                title: 'Staggering Smite',
+                badge: 'Bonus Action • 4th Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +4d6 psychic damage. Target must make WIS save or have disadvantage on attacks and ability checks, and can't take reactions until end of its next turn.</p>
+                    <p class="reference">PHB p. 278</p>
+                `
+            },
+            'banishing-smite': {
+                title: 'Banishing Smite',
+                badge: 'Bonus Action • 5th Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Your next weapon hit deals +5d10 force damage. If this reduces target to 50 HP or less, it is banished.</p>
+                    <p>If native to different plane: banished there permanently. If native to current plane: banished to harmless demiplane until spell ends.</p>
+                    <p class="reference">PHB p. 216</p>
+                `
+            },
+            
+            // Essential Spells
+            'bless': {
+                title: 'Bless',
+                badge: '1st Level • Concentration',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 1 minute</p>
+                    <p>Up to 3 creatures of your choice add 1d4 to all attack rolls and saving throws for the duration.</p>
+                    <p><strong>At Higher Levels:</strong> +1 target per slot level above 1st.</p>
+                    <div class="tip">One of the best concentration spells in the game. Stacks with your Aura of Protection!</div>
+                    <p class="reference">PHB p. 219</p>
+                `
+            },
+            'shield-of-faith': {
+                title: 'Shield of Faith',
+                badge: '1st Level • Concentration',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 bonus action</p>
+                    <p><strong>Duration:</strong> Concentration, up to 10 minutes</p>
+                    <p>A shimmering field grants +2 AC to a creature of your choice within range.</p>
+                    <div class="tip">Great for yourself or a squishy ally. Long duration!</div>
+                    <p class="reference">PHB p. 275</p>
+                `
+            },
+            'cure-wounds': {
+                title: 'Cure Wounds',
+                badge: '1st Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 action</p>
+                    <p><strong>Range:</strong> Touch</p>
+                    <p>A creature you touch regains 1d8 + your spellcasting modifier HP.</p>
+                    <p><strong>At Higher Levels:</strong> +1d8 per slot level above 1st.</p>
+                    <p>Has no effect on undead or constructs.</p>
+                    <div class="tip">Lay on Hands is often more efficient for small heals. Save spell slots for emergencies or bigger heals.</div>
+                    <p class="reference">PHB p. 230</p>
+                `
+            },
+            'find-steed': {
+                title: 'Find Steed',
+                badge: '2nd Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 10 minutes</p>
+                    <p><strong>Duration:</strong> Instantaneous</p>
+                    <p>Summon a spirit that takes the form of a warhorse (or other mount). It serves you as a mount and has an intelligence of at least 6.</p>
+                    <p>The steed disappears when reduced to 0 HP or you dismiss it. While mounted, spells you cast that target only yourself also target your steed.</p>
+                    <div class="tip">Lasts until it dies! One of the best spells in the game for its level.</div>
+                    <p class="reference">PHB p. 240</p>
+                `
+            },
+            'lesser-restoration': {
+                title: 'Lesser Restoration',
+                badge: '2nd Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 action</p>
+                    <p><strong>Range:</strong> Touch</p>
+                    <p>End one disease or one condition: blinded, deafened, paralyzed, or poisoned.</p>
+                    <div class="tip">Remember you can also cure disease and poison with Lay on Hands (5 HP each)!</div>
+                    <p class="reference">PHB p. 255</p>
+                `
+            },
+            'revivify': {
+                title: 'Revivify',
+                badge: '3rd Level',
+                content: `
+                    <p><strong>Casting Time:</strong> 1 action</p>
+                    <p><strong>Range:</strong> Touch</p>
+                    <p><strong>Material Component:</strong> Diamonds worth 300 gp, consumed</p>
+                    <p>You touch a creature that has died within the last minute. It returns to life with 1 HP.</p>
+                    <p>Can't restore missing body parts. Doesn't work on creatures that died of old age.</p>
+                    <div class="warning">Always keep a 300gp diamond in your pocket!</div>
+                    <p class="reference">PHB p. 272</p>
+                `
+            }
+        };
+        
+        function showModal(id) {
+            const data = modalData[id];
+            if (!data) return;
+            
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalBody').innerHTML = data.content;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+        
+        function closeModal(event) {
+            if (!event || event.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+            }
+        }
+        
+        // Close modal on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
